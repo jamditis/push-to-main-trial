@@ -81,3 +81,9 @@ At a 5 to 7% real-defect rate, about 3 of 50 arm-M tasks in Repo A are expected 
 ### 1d. Note
 
 The baseline census recommended a merge queue, not direct pushes, for both trial repos. The trial goes ahead because it tests that recommendation directly.
+
+## Amendment 2 (Dec. 10, 2026, before the first trial task)
+
+The coordinator keeps the seed private during assignment so the allocation remains concealed. The seed commitment establishes that the seed was fixed before the first task. The allocation list has its own digest before dispatch, as specified in section 3.
+
+The seed file was generated at `2026-12-10T16:07:50Z`. Its SHA-256 digest is `d823bd16535586dcedac98f4ec4eeea7fc18a9a7514133ea720ae1fe578abcc6`. The digest covers the UTF-8 bytes of 64 lowercase hexadecimal characters followed by one line feed, including the line feed.
