@@ -57,3 +57,27 @@ Version 1, Dec. 10, 2026. Fixed before the first trial task. Any later change is
 - Two repos and one team. The results may not transfer to other teams.
 - Arms run in the same repos at the same time, so a red main caused by arm M also slows arm P tasks. That cost is counted against arm M.
 - Workers and reviewers are not blind to the arm.
+
+## Amendment 1 (Dec. 10, 2026, before the first trial task)
+
+Reason: the 60-day baseline arrived, and a worker asked what "the same test selection" in section 2 means.
+
+### 1a. CI in each arm
+
+Both arms get the full CI suite on main after their change lands. Arm P also runs the affected-tests CI on its pull request before the merge. That earlier run is part of the PR process under test, not a difference between the arms' pipelines. Section 2's "same affected-tests CI selection" means that the selection rules are identical wherever they run.
+
+### 1b. Baseline (Oct. 11 to Dec. 10, 2026, merged pull requests)
+
+- Repo A: 847 merged PRs. 65 (7.7%) had a failed PR check before the merge. A sample of 8 failures held 5 real defects, so roughly 5 to 7% of PRs had a real defect caught by PR CI. Median time from PR open to merge was 17 minutes (90th percentile 1.6 hours). Median CI time was 10 minutes.
+- Repo B: 320 merged PRs. 12 (3.8%) had a failed PR check. 1 of the 12 was a verified real defect (0.3 to 2.2% of PRs). Median open to merge was 20 minutes (90th percentile 2.3 hours).
+- Across all 67 repos in the census, a sample of 99 failed PRs held 40 real defects, 21 infrastructure failures, 13 other failures and 25 with an unresolved cause.
+
+### 1c. Sample size
+
+The time-to-main distribution is skewed, so H1 uses a rank test (Mann-Whitney U, two-sided, alpha 0.05). With 50 tasks per arm per repo, the test has about 80% power to detect a shift where a random arm-M task lands faster than a random arm-P task about 66% of the time (a standardized effect of about 0.57). The confidence interval for the median difference (section 6) is still the main result.
+
+At a 5 to 7% real-defect rate, about 3 of 50 arm-M tasks in Repo A are expected to break main. That is the expected cost that H3 measures.
+
+### 1d. Note
+
+The baseline census recommended a merge queue, not direct pushes, for both trial repos. The trial goes ahead because it tests that recommendation directly.
